@@ -1,3 +1,5 @@
+import { recordVisit, purgeOldVisits } from './visitor-analytics.js'
+
 const paths = new Set(['/api/contact', '/api/newsletter'])
 const json = (status, body) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
 const field = (body, key, max, required = true) => {
@@ -23,9 +25,13 @@ async function readBody(request) {
   } finally { await reader.cancel().catch(() => {}) }
 }
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url)
-    if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request)
+    if (!url.pathname.startsWith('/api/')) {
+      const response = await env.ASSETS.fetch(request)
+      ctx.waitUntil(recordVisit(request, response, env).catch(() => console.warn('Visitor logging failed')))
+      return response
+    }
     if (!paths.has(url.pathname)) return json(404, { error: 'Not found' })
     if (request.method !== 'POST') return json(405, { error: 'Method not allowed' })
     if (request.headers.get('Origin') !== url.origin || !['https://vektas.com','https://www.vektas.com'].includes(url.origin)) return json(403, { error: 'Invalid origin' })
@@ -68,5 +74,8 @@ export default {
       }
       return json(200, { ok: true })
     } catch { return json(503, { error: 'Unable to save your submission. Please email sales@vektas.com.' }) }
+  },
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(purgeOldVisits(env).catch(() => console.warn('Visitor log cleanup failed')))
   }
 }
