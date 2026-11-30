@@ -18,6 +18,7 @@ export function isPageRequest(request, response) {
 }
 
 export async function recordVisit(request, response, env) {
+  if (request.headers.get('Sec-GPC') === '1') return
   if (env.VISITOR_LOGGING !== 'true' || !env.DB || !env.VISITOR_LIMIT || !isPageRequest(request, response)) return
   const ip = request.headers.get('CF-Connecting-IP')
   if (!ip) return

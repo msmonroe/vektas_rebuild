@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useLeadForm } from '../components/useLeadForm'
 import { NewsletterSignup } from '../components/NewsletterSignup'
 
@@ -71,6 +72,7 @@ export function ContactPage() {
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none ring-blue-600 focus:ring-2 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
             />
           </div>
+          <p className="text-sm">Read our <Link to="/privacy" className="underline">Privacy Policy</Link> before submitting. For an alternative to the online form, email <a className="underline" href="mailto:sales@vektas.com">sales@vektas.com</a>.</p>
           <div ref={form.widget} />
           <p role="status" aria-live="polite">{form.status}</p>
           <button disabled={!form.ready || form.busy} type="submit" className="rounded-full bg-blue-600 px-5 py-2.5 font-semibold text-white hover:bg-blue-500">

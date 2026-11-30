@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useLeadForm } from './useLeadForm'
 
 export function NewsletterSignup() {
@@ -28,6 +29,7 @@ export function NewsletterSignup() {
           <input className="mt-1 h-4 w-4 shrink-0 accent-blue-600" type="checkbox" name="consent" value="yes" required />
           <span>I agree to receive Vektas newsletters. I can unsubscribe at any time.</span>
         </label>
+        <p className="text-sm">See our <Link to="/privacy" className="underline">Privacy Policy</Link>. For signup assistance or withdrawal, email <a className="underline" href="mailto:sales@vektas.com">sales@vektas.com</a>.</p>
         <div ref={form.widget} className="w-full min-w-0" />
         <button
           disabled={!form.ready || form.busy}

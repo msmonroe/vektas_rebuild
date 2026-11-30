@@ -20,3 +20,17 @@ body {
 #root {
   min-height: 100vh;
 }
+
+:focus-visible {
+  outline: 3px solid #1d4ed8 !important;
+  outline-offset: 3px;
+}
+.dark :focus-visible { outline-color: #93c5fd !important; }
+html { scroll-padding-top: 6rem; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
