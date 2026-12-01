@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { PrivacyPage, TermsPage, AccessibilityPage } from './pages/LegalPages'
 import { Layout } from './components/Layout'
 import { getMetadata } from './seo'
 import { AboutPage } from './pages/AboutPage'
@@ -92,6 +93,9 @@ function AppRoutes() {
       <Route path="/blog/:slug" element={<BlogArticlePage />} />
       <Route path="/about" element={<AboutPage />} />
       <Route path="/contact" element={<ContactPage />} />
+      <Route path="/privacy" element={<PrivacyPage />} />
+      <Route path="/terms" element={<TermsPage />} />
+      <Route path="/accessibility" element={<AccessibilityPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )

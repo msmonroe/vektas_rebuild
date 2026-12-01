@@ -31,6 +31,9 @@ export const routeMeta: Record<string, { title: string; description: string }> =
     description:
       'Vektas helps leadership and operational teams turn complicated business problems into practical plans and dependable results.',
   },
+  '/privacy': { title: 'Privacy Policy | Vektas', description: 'How Vektas collects, uses, retains and protects website visitor information.' },
+  '/terms': { title: 'Terms and Conditions | Vektas', description: 'Terms governing use of the Vektas public website.' },
+  '/accessibility': { title: 'Accessibility Statement | Vektas', description: 'Our accessibility goals and how to report a barrier or request alternative access.' },
   '/contact': {
     title: 'Start a Conversation | Vektas',
     description:

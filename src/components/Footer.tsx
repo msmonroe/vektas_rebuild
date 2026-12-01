@@ -17,6 +17,9 @@ export function Footer() {
           <Link to="/pricing" className="block text-slate-700 hover:text-blue-600 dark:text-slate-200">
             Pricing
           </Link>
+          <Link to="/privacy" className="block text-slate-700 underline hover:text-blue-700 dark:text-slate-200">Privacy Policy</Link>
+          <Link to="/terms" className="block text-slate-700 underline hover:text-blue-700 dark:text-slate-200">Terms and Conditions</Link>
+          <Link to="/accessibility" className="block text-slate-700 underline hover:text-blue-700 dark:text-slate-200">Accessibility Statement</Link>
           <Link to="/contact" className="block text-slate-700 hover:text-blue-600 dark:text-slate-200">
             Contact
           </Link>
